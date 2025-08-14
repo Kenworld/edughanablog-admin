@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard UI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Quill.js CSS -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <!-- Bootstrap Datepicker CSS -->
+    <link rel="stylesheet" href="css/bootstrap-datepicker.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Topbar -->
+    <div class="topbar">
+        <button class="toggle-sidebar">
+            <i class="fas fa-bars"></i>
+        </button>
+        <a href="#" class="logo">
+            <img src="/img/logo.png" alt="Edu Ghana Logo" width="80" height="70" class="logo-img">
+
+        </a>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search Post">
+        </div>
+        <div class="topbar-right">
+            <button class="mode-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" alt="User"
+                    class="profile-img">
+                <div class="dropdown-menu">
+                    <ul>
+                        <li><a href="#"><i class="fas fa-user-circle"></i> Account</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/dashboard.html" class="active">
+                    <i class="fas fa-home"></i>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="posts.html">
+                    <i class="fas fa-file-alt"></i>
+                    <span class="menu-text">Posts</span>
+                </a>
+            </li>
+            <li>
+                <a href="stats.html">
+                    <i class="fas fa-chart-bar"></i>
+                    <span class="menu-text">Stats</span>
+                </a>
+            </li>
+            <li>
+                <a href="comments.html">
+                    <i class="fas fa-comments"></i>
+                    <span class="menu-text">Comments</span>
+                </a>
+            </li>
+            <li>
+                <a href="users.html">
+                    <i class="fas fa-users"></i>
+                    <span class="menu-text">Users</span>
+                </a>
+            </li>
+            <li>
+                <a href="settings.html">
+                    <i class="fas fa-cog"></i>
+                    <span class="menu-text">Settings</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard">
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Add New Post</h1>
+                <a class="new-post-btn" href="posts.html">
+                    <i class="fas fa-database"></i> All Posts
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <form id="addPostForm" class="post-form">
+                        <div class="form-row">
+                            <!-- Left Column -->
+                            <div class="form-column">
+                                <!-- Title -->
+                                <div class="form-group">
+                                    <label for="postTitle" class="form-label">
+                                        <i class="fas fa-heading"></i> Title
+                                    </label>
+                                    <input type="text" id="postTitle" name="title" class="form-control"
+                                        placeholder="Enter post title" required>
+                                </div>
+
+                                <!-- Slug -->
+                                <div class="form-group">
+                                    <label for="postSlug" class="form-label">
+                                        <i class="fas fa-link"></i> Slug (Permalink)
+                                    </label>
+                                    <input type="text" id="postSlug" name="slug" class="form-control"
+                                        placeholder="post-slug">
+                                    <small class="form-text">URL-friendly version of the title</small>
+                                </div>
+
+                                <!-- Content/Body -->
+                                <div class="form-group">
+                                    <label for="postContent" class="form-label">
+                                        <i class="fas fa-edit"></i> Content/Body
+                                    </label>
+                                    <div id="quillEditor" class="quill-editor"></div>
+                                    <textarea id="postContent" name="content" style="display:none;"></textarea>
+                                </div>
+
+                                <!-- Excerpt -->
+                                <div class="form-group ">
+                                    <label for="postExcerpt" class="form-label">
+                                        <i class="fas fa-align-left"></i> Excerpt/Summary
+                                    </label>
+                                    <textarea id="postExcerpt" name="excerpt" class="form-control" rows="3"
+                                        placeholder="Brief summary of the post"></textarea>
+                                </div>
+
+                                <!-- Featured Image -->
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <i class="fas fa-image"></i> Featured Image
+                                    </label>
+                                    <div class="image-input-toggle">
+                                        <div class="toggle-buttons">
+                                            <button type="button" class="toggle-btn active" data-toggle="upload">
+                                                <i class="fas fa-upload"></i> Upload File
+                                            </button>
+                                            <button type="button" class="toggle-btn" data-toggle="url">
+                                                <i class="fas fa-link"></i> Image URL
+                                            </button>
+                                        </div>
+                                        <div class="image-input-container">
+                                            <div class="image-input upload-input active">
+                                                <input type="file" id="featuredImageFile" name="featured_image_file"
+                                                    class="form-control" accept="image/*">
+                                            </div>
+                                            <div class="image-input url-input">
+                                                <input type="url" id="featuredImageUrl" name="featured_image_url"
+                                                    class="form-control" placeholder="https://example.com/image.jpg">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="image-preview" id="imagePreview"></div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="form-column">
+                                <!-- Category -->
+                                <div class="form-group">
+                                    <label for="postCategory" class="form-label">
+                                        <i class="fas fa-folder"></i> Category
+                                    </label>
+                                    <select id="postCategory" name="category" class="form-control">
+                                        <option value="">Select Category</option>
+                                        <option value="resources">Resources</option>
+                                        <option value="counselling-support">Counselling and Support</option>
+                                        <option value="education">Education</option>
+                                        <option value="basic-school">Basic Schools</option>
+                                        <option value="opportunities">Opportunities</option>
+                                        <option value="high-school">High School</option>
+                                        <option value="training-colleges">Training Colleges</option>
+                                        <option value="university">University</option>
+                                    </select>
+                                </div>
+
+                                <!-- Tags -->
+                                <div class="form-group">
+                                    <label for="postTags" class="form-label">
+                                        <i class="fas fa-tags"></i> Tags
+                                    </label>
+                                    <input type="text" id="postTags" name="tags" class="form-control"
+                                        placeholder="tag1, tag2, tag3">
+                                    <small class="form-text">Separate multiple tags with commas</small>
+                                </div>
+
+                                <!-- Author -->
+                                <div class="form-group">
+                                    <label for="postAuthor" class="form-label">
+                                        <i class="fas fa-user"></i> Author
+                                    </label>
+                                    <input type="text" id="postAuthor" name="author" class="form-control"
+                                        placeholder="Author name" value="Admin User">
+                                </div>
+
+                                <!-- Publish Date & Time -->
+                                <div class="form-group">
+                                    <label for="publishDate" class="form-label">
+                                        <i class="fas fa-calendar"></i> Publish Date & Time
+                                    </label>
+                                    <div class="datetime-inputs">
+                                        <input type="date" id="publishDate" name="publish_date"
+                                            class="form-control datepicker" placeholder="Select date">
+                                        <input type="time" id="publishTime" name="publish_time" class="form-control"
+                                            value="09:00">
+                                    </div>
+                                </div>
+
+                                <!-- Status -->
+                                <div class="form-group">
+                                    <label for="postStatus" class="form-label">
+                                        <i class="fas fa-flag"></i> Status
+                                    </label>
+                                    <select id="postStatus" name="status" class="form-control">
+                                        <option value="draft">Draft</option>
+                                        <option value="pending">Pending Review</option>
+                                        <option value="published">Published</option>
+                                    </select>
+                                </div>
+
+                                <!-- Comments Enabled -->
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <i class="fas fa-comments"></i> Comments
+                                    </label>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="commentsEnabled" name="comments_enabled" checked
+                                            hidden>
+                                        <label for="commentsEnabled" class="switch-label">
+                                            <span class="switch-inner"></span>
+                                            <span class="switch-switch"></span>
+                                        </label>
+                                        <span class="switch-text">Enable Comments</span>
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary" onclick="saveDraft()">
+                                        <i class="fas fa-save"></i> Save Draft
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-paper-plane"></i> Publish Post
+                                    </button>
+                                    <a href="posts.html" class="btn btn-outline">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- JavaScript Libraries -->
+        <script src="js/jquery.min.js"></script>
+        <script src="js/bootstrap.min.js"></script>
+        <!-- Quill.js -->
+        <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+        <!-- Bootstrap Datepicker -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+        <script src="js/app.js"></script>
+        <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>
